@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: user-center
+    # DataSource Config
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver  # 修正驱动类
+    url: jdbc:mysql://localhost:3306/user-center?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true  # 新增公钥参数
+    username: root
+    password: 123456
+  #session 失效时间
+  session:
+    timeout: 86400
+  sql:
+    init:
+      schema-locations: classpath:db/schema-h2.sql
+      data-locations: classpath:db/data-h2.sql
+      mode: never
+server:
+   port: 8080
+Mybatis-plus:
+   configuration:
+      map-underscore-to-camel-case: false
+   global-config:
+      db-config:
+        logic-delete-field: isDelete # 全局逻辑删除的实体字段名
+        logic-delete-value: 1 # 逻辑已删除值(默认为1)
+        logic-not-delete-value: 0 # 逻辑未删除值(默认为0)
+
+
